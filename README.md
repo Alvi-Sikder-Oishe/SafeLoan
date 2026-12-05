@@ -13,3 +13,4 @@ What we did till now?
 It is a clickable preview of SafeLoan screens with sample datas. Backend, payment and AI is not added in it yet.It only includes the things user will see and the admin(NGO) will see.
 
 Tools used to make mock ups: Claude used to amplify simplified UI designs.
+Google Fonts:Space Grotesk and Inter
