@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SafeLoan build trust, borrow safely</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="safeLoan_style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand"><span class="logo">S</span> SafeLoan</div>
+  <nav class="tabs">
+    <button class="tab active" data-view="member">Member app</button>
+    <button class="tab" data-view="basic">Basic phone</button>
+    <button class="tab" data-view="ngo">NGO dashboard</button>
+  </nav>
+ 
+</header>
+
+<main>
+
+<!-- ============ MEMBER APP ============ -->
+<section id="member" class="view active">
+  <div class="intro">
+    <h1>Save a little, build trust, borrow safely.</h1>
+    <p>SafeLoan is a digital savings passbook and AI credit scoring platform for microfinance NGOs. Members save small amounts through online paying system, and their saving habit becomes a fair loan decision.</p>
+    <ol class="flow">
+      <li data-go="0">Welcome</li>
+      <li data-go="1">Set a goal</li>
+      <li data-go="2">Save today</li>
+      <li data-go="3">Passbook</li>
+      <li data-go="4">My score</li>
+      <li data-go="5">Loan offer</li>
+    </ol>
+    <p class="hint">Click the steps above or use the buttons inside the phone.</p>
+  </div>
+
+  <div class="phone">
+    <div class="notch"></div>
+    <div class="screen">
+
+      <!-- 0 Welcome -->
+      <div class="pscreen active">
+        <div class="hero">
+          <div class="biglogo">S</div>
+          <h2>SafeLoan</h2>
+          <p>Save every day. Build your record. Unlock fair loans.</p>
+        </div>
+        <label>Mobile number</label>
+        <input type="text" value="01XXXXXXXXX">
+        <label>Your NGO</label>
+        <select><option>Partner NGO (sample)</option></select>
+        <label>Member ID</label>
+        <input type="text" value="M-1042">
+        <button class="btn" data-next>Join SafeLoan</button>
+        <p class="small center">Your savings are held by your licensed partner NGO.</p>
+      </div>
+
+      <!-- 1 Goal -->
+      <div class="pscreen">
+        <h3>Set your savings goal</h3>
+        <p class="muted">Pick what fits your income. You can change it later.</p>
+        <div class="choice-row">
+          <button class="choice active">Daily</button>
+          <button class="choice">Weekly</button>
+          <button class="choice">Monthly</button>
+        </div>
+        <label>Amount each time</label>
+        <div class="amounts">
+          <button class="amt">Tk 10</button>
+          <button class="amt active">Tk 20</button>
+          <button class="amt">Tk 50</button>
+          <button class="amt">Tk 100</button>
+        </div>
+        <label>Reminder time</label>
+        <select><option>8:00 PM</option><option>9:00 PM</option></select>
+        <label>Remind me by</label>
+        <div class="choice-row">
+          <button class="choice active">App</button>
+          <button class="choice">SMS</button>
+          <button class="choice">Voice call</button>
+        </div>
+        <button class="btn" data-next>Save my goal</button>
+      </div>
+
+      <!-- 2 Save today -->
+      <div class="pscreen">
+        <div class="streakbar"> 12 day streak</div>
+        <h3>Today’s saving</h3>
+        <div class="due">Tk 20 <span>due today</span></div>
+        <p class="muted">Pay with</p>
+        <div class="paygrid">
+          <button class="pay bkash" data-pay>bKash</button>
+          <button class="pay nagad" data-pay>Nagad</button>
+        </div>
+        <div id="paymodal" class="modal hidden">
+          <p class="modal-title">Mock payment screen</p>
+          <p class="small">Paying Tk 20 to Partner NGO (merchant)</p>
+          <input type="password" value="00000" aria-label="PIN">
+          <div class="choice-row">
+            <button class="btn ok" id="payok">Confirm</button>
+            <button class="btn ghost" id="paycancel">Cancel</button>
+          </div>
+        </div>
+        <div id="payresult" class="result hidden"></div>
+        <p class="small">SafeLoan records a deposit only after online payment system like bkash/Nagad confirms it. Cancelled payments never count.</p>
+        <button class="btn ghost" data-next>Go to my passbook</button>
+      </div>
+
+      <!-- 3 Passbook -->
+      <div class="pscreen">
+        <h3>My passbook</h3>
+        <div class="balance">
+          <span>Total savings</span>
+          <strong>Tk 1,840</strong>
+          <small>Held by Partner NGO</small>
+        </div>
+        <div class="streakcard">
+          <div><strong>12</strong><span>day streak</span></div>
+          <div><strong>83 / 90</strong><span>days saved</span></div>
+          <div><strong>Level 1</strong><span>saver</span></div>
+        </div>
+        <ul class="ledger">
+          <li><span>5 Dec</span><span>bKash · TrxID BK7Q2</span><b>Tk 20 ✓</b></li>
+          <li><span>4 Dec</span><span>Nagad · TrxID NG41X</span><b>Tk 20 ✓</b></li>
+          <li><span>3 Dec</span><span>bKash · TrxID BK9M1</span><b>Tk 25 ✓</b></li>
+          <li><span>2 Dec</span><span>bKash · TrxID BK2D8</span><b>Tk 20 ✓</b></li>
+          <li class="missed"><span>1 Dec</span><span>Missed (streak freeze used)</span><b>Tk 0</b></li>
+        </ul>
+        <button class="btn" data-next>Check my loan score</button>
+      </div>
+
+      <!-- 4 Score -->
+      <div class="pscreen">
+        <h3>My SafeLoan score</h3>
+        <div class="gauge"><div class="gauge-fill" style="--p:84"></div><div class="gauge-num">84%</div></div>
+        <p class="center muted">Chance of repaying on time</p>
+        <div class="reasons">
+          <p class="rh">Why this score</p>
+          <p class="plus">+ Saved on 83 of the last 90 days</p>
+          <p class="plus">+ Came back the next day after every missed day</p>
+          <p class="plus">+ Daily amount slowly increasing</p>
+          <p class="minus">− Account is only 3 months old</p>
+        </div>
+        <p class="small">Score made by SafeLoan’s own AI model from your saving pattern. Final approval is by your NGO.</p>
+        <button class="btn" data-next>See loan offers</button>
+      </div>
+
+      <!-- 5 Loan -->
+      <div class="pscreen">
+        <h3>Loan offers</h3>
+        <div class="offer good">
+          <div><strong>Tk 2,000</strong><span>score 84% · eligible</span></div>
+          <button class="btn small-btn" id="applybtn">Apply</button>
+        </div>
+        <div class="offer bad">
+          <div><strong>Tk 5,000</strong><span>score 58% · not yet</span></div>
+          <span class="lock">Level 2</span>
+        </div>
+        <p class="small">Bigger loans mean bigger instalments, so the score drops as the amount goes up. Repay on time to unlock Level 2.</p>
+        <div id="applied" class="result hidden">✓ Request sent to Partner NGO for approval. Weekly instalment: Tk 210 for 10 weeks (sample).</div>
+        <button class="btn ghost" data-go-first>Back to start</button>
+      </div>
+
+    </div>
+    <div class="dots"></div>
+  </div>
+</section>
+
+<!-- ============ BASIC PHONE ============ -->
+<section id="basic" class="view">
+  <div class="intro">
+    <h1>No smartphone? No problem.</h1>
+    <p>Members with a basic button phone use SafeLoan through a short USSD code and SMS. Same account, same savings, same AI score.</p>
+    <p class="hint">USSD code shown is a placeholder.</p>
+  </div>
+  <div class="feature-wrap">
+    <div class="feature">
+      <div class="fscreen">
+        <p>SafeLoan *XXX#</p>
+        <p>1. Save today (Tk 20)</p>
+        <p>2. My balance</p>
+        <p>3. My streak</p>
+        <p>4. Check loan score</p>
+        <p>5. Repay loan</p>
+        <p>0. Exit</p>
+        <p class="cursor">Reply: _</p>
+      </div>
+      <div class="keys">
+        <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>*</span><span>0</span><span>#</span>
+      </div>
+    </div>
+    <div class="feature">
+      <div class="fscreen">
+        <p class="sms-from">SMS from SafeLoan</p>
+        <p>Apnar ajker shonchoy Tk 20 baki. Streak: 12 din. Save korte *XXX# dial korun.</p>
+        <p class="sms-from">SMS from SafeLoan</p>
+        <p>Tk 20 joma hoyeche (TrxID BK7Q2). Mot shonchoy: Tk 1,840.</p>
+      </div>
+      <div class="keys">
+        <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>*</span><span>0</span><span>#</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NGO DASHBOARD ============ -->
+<section id="ngo" class="view">
+  <div class="dash">
+    <div class="dash-head">
+      <div>
+        <h1>Partner NGO dashboard</h1>
+        <p class="muted">Branch: Sample branch · Sample data for the Round 1 mockup</p>
+      </div>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><span>Active savers</span><strong>1,248</strong></div>
+      <div class="kpi"><span>Saved this month</span><strong>Tk 6.2 lakh</strong></div>
+      <div class="kpi"><span>Loan requests</span><strong>37</strong></div>
+      <div class="kpi warn"><span>Early warnings</span><strong>5</strong></div>
+    </div>
+
+    <h2>Loan requests</h2>
+    <table class="tbl">
+      <thead><tr><th>Member</th><th>Saving pattern</th><th>Amount</th><th>AI score</th><th>Main reason</th><th></th></tr></thead>
+      <tbody>
+        <tr><td>Rahima K.</td><td>Daily Tk 20, 83/90 days</td><td>Tk 2,000</td><td><span class="pill good">84%</span></td><td>Steady saving, quick recovery</td><td><button class="act" data-approve>Approve</button></td></tr>
+        <tr><td>Selim M.</td><td>Weekly Tk 150, 12/13 weeks</td><td>Tk 3,000</td><td><span class="pill good">79%</span></td><td>Repaid one past loan on time</td><td><button class="act" data-approve>Approve</button></td></tr>
+        <tr><td>Nasrin A.</td><td>Daily Tk 15, 61/90 days</td><td>Tk 1,500</td><td><span class="pill mid">66%</span></td><td>Gaps in October</td><td><button class="act" data-approve>Approve smaller</button></td></tr>
+        <tr><td>Karim H.</td><td>One deposit of Tk 1,800</td><td>Tk 5,000</td><td><span class="pill bad">45%</span></td><td>No regular pattern yet</td><td><button class="act ghost-act">Ask to keep saving</button></td></tr>
+      </tbody>
+    </table>
+
+    <h2>Early warnings</h2>
+    <div class="alerts">
+      <div class="alert">⚠ Jamal U. missed 2 instalments in a row. Suggested action: field officer call.</div>
+      <div class="alert">⚠ Shirin B. withdrew 80% of savings this week. Suggested action: check in.</div>
+      <div class="alert">⚠ Babul R. streak dropped from daily to once a week. Suggested action: SMS nudge.</div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  SafeLoan by Team Busy Bees
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
